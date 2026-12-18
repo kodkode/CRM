@@ -152,6 +152,10 @@ server/client renders always match (no hydration mismatch).
 
 Auth uses vetted `node:crypto` primitives — scrypt for password hashing and an
 HMAC-SHA256-signed, httpOnly session cookie. For a real deployment: set
-`AUTH_SECRET` in the environment (a strong random value; there's an insecure dev
-fallback), serve over HTTPS (the cookie is already `secure` in production), and
-swap SQLite for Postgres.
+`AUTH_SECRET` in the environment to a random value of at least 32 characters
+(`openssl rand -base64 32`), serve over HTTPS (the cookie is already `secure` in
+production), and swap SQLite for Postgres.
+
+`npm start` refuses to start without `AUTH_SECRET`, so a deployment can never
+sign cookies with a value published in this repository. `npm run dev` still uses
+an insecure fallback, with a warning, so local development needs no setup.

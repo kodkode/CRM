@@ -3,16 +3,15 @@ import { cookies } from "next/headers";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { getTechnicianById } from "@/lib/data/repository";
 import type { Technician } from "@/lib/data/types";
+import { getAuthSecret } from "@/lib/auth/secret";
 
 const COOKIE_NAME = "crm_session";
 const MAX_AGE_SECONDS = 60 * 60 * 24 * 7; // 7 days
 
-// Demo secret. In production set AUTH_SECRET in the environment.
-const SECRET =
-  process.env.AUTH_SECRET ?? "dev-only-insecure-secret-change-me-in-prod";
-
 function sign(payload: string): string {
-  return createHmac("sha256", SECRET).update(payload).digest("base64url");
+  return createHmac("sha256", getAuthSecret())
+    .update(payload)
+    .digest("base64url");
 }
 
 /** Token format: base64url(json).signature */
